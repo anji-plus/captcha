@@ -135,11 +135,8 @@ func (i *ImageUtil) Base64() string {
 		log.Fatalln("img写入buf失败")
 	}
 
-	//开辟存储空间
-	dist := make([]byte, buf.Cap()+buf.Len())
 	// buff转成base64
-	base64.StdEncoding.Encode(dist, buf.Bytes())
-	return string(dist)
+	return base64.StdEncoding.EncodeToString(buf.Bytes())
 }
 
 // VagueImage 模糊区域
